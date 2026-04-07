@@ -3,6 +3,14 @@ let searchButton=document.querySelector('.search-button');
 let resultClass=document.querySelector('.result-div');
 let apiKey="adecb15d16bc394ba5ea327f7318d7fc";
 
+function errorMsgFunc(error){
+    let errorMsg=document.createElement("div");
+    errorMsg.textContent=error;
+    resultClass.innerHTML="";
+    resultClass.appendChild(errorMsg);
+    inputClass.value="";
+}
+
 searchButton.addEventListener("click",(e)=>{
     let inputClassValue=inputClass.value;
     let inputClassResult=`https://api.openweathermap.org/data/2.5/weather?q=${inputClassValue}&appid=${apiKey}`;
@@ -11,6 +19,15 @@ searchButton.addEventListener("click",(e)=>{
     fetch(inputClassResult)
     .then(response=>response.json())
     .then(data=>{
+        //error handling
+        if(data.cod=="404"){
+            errorMsgFunc("enter a valid city name");
+            return
+        }
+        if(data.cod=="400"){
+            errorMsgFunc("City name cannot be empty");
+            return
+        }
         console.log(data);
         resultClass.innerHTML="";
 
@@ -46,7 +63,14 @@ searchButton.addEventListener("click",(e)=>{
         mainDiv.appendChild(divDescription);
         resultClass.appendChild(mainDiv);
         inputClass.value="";     
-    });
+    })
+    //.catch() only handles network errors (the fetch itself failed completely) when net off.
+    .catch(error=>{
+        errorMsgFunc("Something went wrong.Check your connection");
+        return
+    })
+
+
     
     
 });
