@@ -12,19 +12,41 @@ searchButton.addEventListener("click",(e)=>{
     .then(response=>response.json())
     .then(data=>{
         console.log(data);
+        resultClass.innerHTML="";
+
+        //variable create
         let resultCity=data.name
         let resultTemp=((data.main.temp)-273.15).toFixed(2);
+        let resultSpeed=data.wind.speed;
+        let resultHumidity=data.main.humidity;
+        let resultDescription=data.weather[0].description;
+
         //element create
         let mainDiv=document.createElement("div");
         let divCity=document.createElement("div");
         let divTemp=document.createElement("div");
+        let spanSpeed=document.createElement("span");
+        let spanHumidity=document.createElement("span");
+        let divDescription=document.createElement("div");
+
         //textput
-        divCity.textContent=resultCity;
-        divTemp.textContent=resultTemp;
+        divCity.textContent=resultCity ;
+        // string concatenation
+        divTemp.textContent=resultTemp + "°C";
+        // template literal
+        spanSpeed.textContent=`${resultSpeed}m/s`; 
+        spanHumidity.textContent=resultHumidity + "%";
+        divDescription.textContent=resultDescription;
+
         //append
         mainDiv.appendChild(divCity);
         mainDiv.appendChild(divTemp);
-        resultClass.appendChild(mainDiv);     
-    })
+        mainDiv.appendChild(spanSpeed);
+        mainDiv.appendChild(spanHumidity);
+        mainDiv.appendChild(divDescription);
+        resultClass.appendChild(mainDiv);
+        inputClass.value="";     
+    });
+    
     
 });
