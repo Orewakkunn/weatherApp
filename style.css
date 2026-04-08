@@ -1,0 +1,77 @@
+body{
+    background:linear-gradient(to bottom, #87CEEB, #ffffff);
+    display:flex; /*initialy the direction is set to row */
+    flex-direction: column;
+    justify-content: center;  /* Centers items horizontally */
+    align-items: center;      /* Centers items vertically */
+    height: 100vh;
+    margin: 0;
+}
+.main-div{
+    display: flex;
+    gap: 4px;
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.15);
+    border-radius: 7px;
+    padding: 5px;
+    
+}
+.title{
+    color: #1a3c5e;
+}
+.input-class{
+   
+    text-align: center;
+    padding: 7px; 
+    border:none;
+    border-radius: 5px;
+    outline: none;
+}
+.search-button{
+    text-align: center;
+    margin-left: 3px;
+    border: none;
+    border-radius:5px ;
+    cursor: pointer;
+    background-color: #DAF9DE;
+}
+.search-button:hover{
+    background-color: rgb(141, 246, 173);
+}
+.result-div{
+    background:linear-gradient(to bottom, #CFECF3, #F6FFDC);
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.15);
+    margin-top: 30px;
+    width: 23vh;
+    padding: 3px;
+    text-align: center;
+    border-radius:7px;
+   
+}
+.result-div:empty{
+    display: none;  /*when the div is empty it will not be show*/
+} 
+.weather-card{
+    display:flex;
+    flex-direction: column;
+    gap:20px;
+    padding: 5px;
+
+}
+.div-description{
+    margin-top:8px;
+    
+}
+.span-speed{
+  padding-right:6rem;  
+
+}
+.div-city{
+    font-size: 28px ;
+    font-weight: bold;
+    color: #2c3e50 
+}
+.div-temp,.div-details{
+    font-size:18px;
+    font-weight: bold;
+    color:#1a3c5e
+}
