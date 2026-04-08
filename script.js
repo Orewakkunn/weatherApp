@@ -11,6 +11,12 @@ function errorMsgFunc(error){
     inputClass.value="";
 }
 
+//when enter is pressed
+inputClass.addEventListener("keydown",(e)=>{
+    if(e.key=="Enter"){
+        searchButton.click();
+    }
+})
 searchButton.addEventListener("click",(e)=>{
     let inputClassValue=inputClass.value;
     let inputClassResult=`https://api.openweathermap.org/data/2.5/weather?q=${inputClassValue}&appid=${apiKey}`;
@@ -29,13 +35,14 @@ searchButton.addEventListener("click",(e)=>{
             return
         }
         resultClass.innerHTML="";
-
+        console.log(data);
         //variable create
         let resultCity=data.name
         let resultTemp=((data.main.temp)-273.15).toFixed(2);
         let resultSpeed=data.wind.speed;
         let resultHumidity=data.main.humidity;
         let resultDescription=data.weather[0].description;
+        let resultImgCode=data.weather[0].icon;
 
         //element create
         let mainDiv=document.createElement("div");
@@ -45,6 +52,7 @@ searchButton.addEventListener("click",(e)=>{
         let spanSpeed=document.createElement("span");
         let spanHumidity=document.createElement("span");
         let divDescription=document.createElement("div");
+        let imgIcon=document.createElement("img");
 
         //textput
         divCity.textContent=resultCity ;
@@ -54,6 +62,8 @@ searchButton.addEventListener("click",(e)=>{
         spanSpeed.textContent=`${resultSpeed}m/s`; 
         spanHumidity.textContent=resultHumidity + "%";
         divDescription.textContent=resultDescription;
+        //imgage src has this
+        imgIcon.src=`https://openweathermap.org/img/wn/${resultImgCode}@2x.png`;
 
         //adding class(add before appeding)
         mainDiv.classList.add("weather-card");
@@ -63,12 +73,14 @@ searchButton.addEventListener("click",(e)=>{
         spanSpeed.classList.add("span-speed");
         spanHumidity.classList.add("span-humidity");
         divDescription.classList.add("div-description"); 
+        imgIcon.classList.add("image-class");
 
         //append
         mainDiv.appendChild(divCity);
         mainDiv.appendChild(divTemp);
         divDetails.appendChild(spanSpeed);
         divDetails.appendChild(spanHumidity);
+        divDetails.appendChild(imgIcon);
         divDetails.appendChild(divDescription);
         mainDiv.appendChild(divDetails);
         resultClass.appendChild(mainDiv);
