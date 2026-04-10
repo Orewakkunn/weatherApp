@@ -2,6 +2,8 @@ let inputClass=document.querySelector('.input-class');
 let searchButton=document.querySelector('.search-button');
 let resultClass=document.querySelector('.result-div');
 let apiKey="adecb15d16bc394ba5ea327f7318d7fc";
+let toggleButton=document.querySelector('.toggle-button');
+let divTemp=document.createElement("div");
 
 function errorMsgFunc(error){
     let errorMsg=document.createElement("div");
@@ -17,6 +19,24 @@ inputClass.addEventListener("keydown",(e)=>{
         searchButton.click();
     }
 })
+
+//toggle button
+let isCelsius=true;
+let rawResultTemp;//result temp is here 200 kelvin;
+toggleButton.addEventListener("click",()=>{
+    isCelsius=!isCelsius;
+    let toggleTemp;
+    if(isCelsius===true){
+        toggleTemp=((rawResultTemp)-273.15).toFixed(2) + "°C";
+        toggleButton.textContent="Switch to °F";
+            
+    }else{
+        toggleTemp=((rawResultTemp-273.15) * 9/5 + 32).toFixed(2)+"°F";
+        toggleButton.textContent="Switch to °C";
+    };
+    divTemp.textContent=toggleTemp;
+})
+
 searchButton.addEventListener("click",(e)=>{
     let inputClassValue=inputClass.value;
     let inputClassResult=`https://api.openweathermap.org/data/2.5/weather?q=${inputClassValue}&appid=${apiKey}`;
@@ -35,19 +55,29 @@ searchButton.addEventListener("click",(e)=>{
             return
         }
         resultClass.innerHTML="";
-        console.log(data);
+        
+        //for toggle button
+        rawResultTemp=data.main.temp;
+        
         //variable create
-        let resultCity=data.name
-        let resultTemp=((data.main.temp)-273.15).toFixed(2);
+        let resultCity=data.name;      
+        let resultTemp;
         let resultSpeed=data.wind.speed;
         let resultHumidity=data.main.humidity;
         let resultDescription=data.weather[0].description;
         let resultImgCode=data.weather[0].icon;
 
+        if(isCelsius===true){
+            resultTemp=((data.main.temp)-273.15).toFixed(2) + "°C";
+          
+        }else{
+            resultTemp=((data.main.temp - 273.15) * 9/5 + 32).toFixed(2) +  " " + "F";
+        };
+        
+
         //element create
         let mainDiv=document.createElement("div");
         let divCity=document.createElement("div");
-        let divTemp=document.createElement("div");
         let divDetails=document.createElement("div");
         let spanSpeed=document.createElement("span");
         let spanHumidity=document.createElement("span");
@@ -56,8 +86,8 @@ searchButton.addEventListener("click",(e)=>{
 
         //textput
         divCity.textContent=resultCity ;
-        // string concatenation
-        divTemp.textContent=resultTemp + "°C";
+        divTemp.textContent=resultTemp;
+        
         // template literal
         spanSpeed.textContent=`${resultSpeed}m/s`; 
         spanHumidity.textContent=resultHumidity + "%";
