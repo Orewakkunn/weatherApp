@@ -5,6 +5,9 @@ let apiKey="adecb15d16bc394ba5ea327f7318d7fc";
 let toggleButton=document.querySelector('.toggle-button');
 let divTemp=document.createElement("div");
 
+//localstorage get
+let storedCityName=localStorage.getItem("cityName");
+
 function errorMsgFunc(error){
     let errorMsg=document.createElement("div");
     errorMsg.textContent=error;
@@ -39,6 +42,10 @@ toggleButton.addEventListener("click",()=>{
 
 searchButton.addEventListener("click",(e)=>{
     let inputClassValue=inputClass.value;
+    // if (inputClassValue.trim() ==="") {
+    //     inputClass.value="";
+    //     return
+    // };
     let inputClassResult=`https://api.openweathermap.org/data/2.5/weather?q=${inputClassValue}&appid=${apiKey}`;
     //fetch → get raw response → convert to JSON →
     //use the data
@@ -58,9 +65,11 @@ searchButton.addEventListener("click",(e)=>{
         
         //for toggle button
         rawResultTemp=data.main.temp;
-        
+
         //variable create
-        let resultCity=data.name;      
+        
+        let resultCity=data.name;   
+        
         let resultTemp;
         let resultSpeed=data.wind.speed;
         let resultHumidity=data.main.humidity;
@@ -115,6 +124,9 @@ searchButton.addEventListener("click",(e)=>{
         mainDiv.appendChild(divDetails);
         resultClass.appendChild(mainDiv);
         inputClass.value="";
+
+        localStorage.setItem("cityName", resultCity);
+        
         
     })
     //.catch() only handles network errors (the fetch itself failed completely) when net off.
@@ -124,3 +136,9 @@ searchButton.addEventListener("click",(e)=>{
     })
   
 });
+
+//localStorage is giving the result
+if(storedCityName){
+    inputClass.value = storedCityName;
+    searchButton.click();
+};

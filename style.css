@@ -7,6 +7,15 @@ body{
     height: 100vh;
     margin: 0;
 }
+.wrapper-class{
+    display: flex;
+    flex-direction: column;
+    background-color:rgba(255, 255, 255, 0.3) ;
+    align-items: center;
+    padding: 10px;
+    border-radius:7px;
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.15);
+}
 .main-div{
     display: flex;
     gap: 4px;
@@ -34,8 +43,19 @@ body{
     cursor: pointer;
     background-color: #DAF9DE;
 }
-.search-button:hover{
+.search-button:hover,.toggle-button:hover{
     background-color: rgb(141, 246, 173);
+}
+.toggle-button{
+    margin-top:15px;
+    text-align: center;
+    margin-left: 3px;
+    border: none;
+    border-radius:5px ;
+    cursor: pointer;
+    background-color: #b5ddf0;
+
+    
 }
 .result-div{
     background:linear-gradient(to bottom, #CFECF3, #F6FFDC);
@@ -62,7 +82,7 @@ body{
     
 }
 .span-speed{
-  padding-right:6rem;  
+  padding-right:4rem;  
 
 }
 .div-city{
@@ -73,5 +93,5 @@ body{
 .div-temp,.div-details{
     font-size:18px;
     font-weight: bold;
-    color:#1a3c5e
+    color:#1a3c5e;
 }
